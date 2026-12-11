@@ -5,6 +5,7 @@ const { downloadVideo } = require('./native-downloader.cjs');
 const { startServer } = require('../server/server.cjs');
 
 let server;
+let handlersRegistered = false;
 const downloadRoot = () => path.join(app.getPath('desktop'), 'Mine Study');
 const indexPath = () => path.join(app.getPath('userData'), 'mine-study-downloads.json');
 function readDownloadIndex() {
@@ -39,7 +40,8 @@ function sendDownload(webContents, channel, payload) {
 }
 
 async function createWindow() {
-  server = await startServer({ downloadsRoot: downloadRoot() });
+  if (!server) server = await startServer({ downloadsRoot: downloadRoot(), port: 0 });
+  const serverPort = server.address().port;
   const win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 900, minHeight: 620,
     backgroundColor: '#090d18',
@@ -52,6 +54,7 @@ async function createWindow() {
     }
   });
 
+  if (!handlersRegistered) {
   win.webContents.session.on('will-download', (event, item, contents) => {
     const queue = pendingDownloads.get(contents.id) || [];
     const task = queue.shift();
@@ -251,16 +254,27 @@ async function createWindow() {
   ipcMain.handle('downloads:local-url', (_event, filePath) => {
     const target = safeDownloadPath(filePath);
     if (!fs.existsSync(target) || !fs.statSync(target).isFile()) throw new Error('Downloaded file not found');
-    return 'http://127.0.0.1:4173/local-media?path=' + encodeURIComponent(target);
+    return 'http://127.0.0.1:' + serverPort + '/local-media?path=' + encodeURIComponent(target);
   });
+
+  handlersRegistered = true;
+  }
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://')) shell.openExternal(url);
     return { action: 'deny' };
   });
-  win.loadURL('http://127.0.0.1:4173');
+  win.webContents.on('will-navigate', (event, url) => {
+    if (url !== 'http://127.0.0.1:' + serverPort + '/' && !url.startsWith('http://127.0.0.1:' + serverPort + '/')) event.preventDefault();
+  });
+  win.loadURL('http://127.0.0.1:' + serverPort + '/');
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(createWindow).catch(error => { console.error('App startup failed:', error); app.quit(); });
+app.on('activate', () => {
+  if (BrowserWindow.getAllWindows().length === 0) {
+    createWindow().catch(error => { console.error('Window restore failed:', error); });
+  }
+});
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 app.on('before-quit', () => { if (server) server.close(); });
