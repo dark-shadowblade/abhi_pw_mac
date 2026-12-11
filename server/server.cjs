@@ -262,7 +262,7 @@ function startServer(options = {}) {
       });
     });
     server.once('error', reject);
-    server.listen(4173, '127.0.0.1', () => resolve(server));
+    server.listen(options.port ?? 0, '127.0.0.1', () => resolve(server));
   });
 }
 
