@@ -1,23 +1,52 @@
-# Abhi's PW — macOS
+# Abhi's PW for macOS
 
-This repository packages the same Electron desktop app as the Windows project for macOS.
+A macOS desktop build of the Abhi's PW study application.
 
-## Build on a Mac
+## Download
 
-Requires Node.js 22.
+Open the repository's **Actions** tab, select the latest successful **Build macOS App** run, and download **Abhis-PW-macOS-1.0.0** from its Artifacts section.
+
+- **DMG** — drag the app into Applications.
+- **ZIP** — extract the app and move it into Applications.
+- The universal build is intended for both Apple Silicon and Intel Macs.
+
+## First launch
+
+This build is not yet signed or notarized with an Apple Developer ID. macOS may block the first launch with an unidentified developer warning. Only install it if you trust the source. To open it, use Finder → Applications → right-click **Abhi's PW** → **Open**, then confirm. A signed and notarized release requires the maintainer's Apple Developer credentials and GitHub Actions secrets.
+
+## Run from source
+
+Requires Node.js 24.
 
 ```bash
 npm install
 npm start
+```
+
+## Build locally on macOS
+
+```bash
+npm install
+npm run check
+npm test
 npm run build:mac
 ```
 
-The build creates a universal macOS **DMG** installer and **ZIP** app package for both Apple Silicon (M-series) and Intel Macs.
+The installers are written to `dist/`.
 
-## Download the built app
+## Features and data
 
-Every push to `main` that changes the app or build configuration starts the macOS GitHub Actions workflow. You can also start it manually from **Actions → Build macOS App → Run workflow**. Download the `.dmg` or `.zip` from that workflow run's **Artifacts** section.
+- Uses the same desktop interface and study workflow as the Windows desktop repository.
+- Downloads are stored in the user's Desktop folder under `Mine Study`.
+- API keys and study preferences remain in the app's local browser storage on that Mac.
+- The local helper server binds only to the loopback interface and selects an available port automatically.
 
-**Signing note:** this workflow creates an unsigned build. For distribution outside your own Mac, macOS Gatekeeper may show a security warning; Developer ID signing and notarization require an Apple Developer account and credentials.
+## Troubleshooting
 
-The Windows source repository is kept separate and is not changed by this project.
+- If the app does not open, confirm that your Mac is running a supported macOS release and download the latest successful build.
+- If the installer is blocked, follow the first-launch instructions above.
+- For download or API issues, open an issue in this repository and include the macOS version and the error text. Never post your API key.
+
+## Source
+
+The Windows source repository is maintained separately: https://github.com/dark-shadowblade/Abhis-PW-Desktop
