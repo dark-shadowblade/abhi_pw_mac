@@ -1,16 +1,18 @@
 {
   "name": "abhis-pw-mac",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Abhi's PW study app for macOS (Electron)",
   "main": "desktop/main.cjs",
   "scripts": {
     "start": "electron .",
     "dev": "electron .",
-    "build:mac": "electron-builder --mac dmg zip --universal --publish never"
+    "build:mac": "electron-builder --mac dmg zip --universal --publish never",
+    "test": "node --test",
+    "check": "node --check desktop/app.js && node --check desktop/main.cjs && node --check desktop/native-downloader.cjs && node --check desktop/preload.cjs && node --check server/server.cjs"
   },
   "devDependencies": {
-    "electron": "^34.0.0",
-    "electron-builder": "^25.1.8"
+    "electron": "45.7.0",
+    "electron-builder": "26.18.1"
   },
   "build": {
     "appId": "com.abhispw.desktop",
@@ -43,7 +45,8 @@
       "artifactName": "Abhis-PW-macOS-${version}-${arch}.${ext}"
     },
     "dmg": {
-      "sign": false
+      "sign": false,
+      "title": "Abhi's PW ${version}"
     },
     "npmRebuild": true
   }
