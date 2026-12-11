@@ -14,13 +14,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: macos-release-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   test-and-build:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - name: Check out source
