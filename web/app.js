@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),BACKEND=(window.MINE_STUDY_BACKEND||'').replace(/\\/+$/,''),API=(BACKEND?BACKEND+'/api/v1':'https://v1.sgmvv1.xyz/api/v1'),BATCH_ONE='6a0eb0a7f33c042849418636';
+const $=id=>document.getElementById(id),BACKEND=(window.MINE_STUDY_BACKEND||'').replace(/\/+$/,''),API=(BACKEND?BACKEND+'/api/v1':'https://v1.sgmvv1.xyz/api/v1'),BATCH_ONE='6a0eb0a7f33c042849418636';
 const store={get(k,d){try{const v=localStorage.getItem('mine-study-web:'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){localStorage.setItem('mine-study-web:'+k,JSON.stringify(v))}};
 const state={key:'',batchId:store.get('batchId',''),batch:null,saved:store.get('saved',[]),screen:'home',subjects:[],chapters:[],contents:[],contentType:'videos',subject:null,chapter:null,batchResults:[],batchPage:0,totalPages:50,batchQuery:'',batchBusy:false,stream:'',currentVideo:null,currentIndex:-1,resources:[],last:store.get('last',null),error:'',loading:false,downloads:store.get('downloads',[]),starred:store.get('starred',{})};
 let toastTimer;
