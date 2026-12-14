@@ -3,7 +3,7 @@ const http = require('node:http');
 const { URL } = require('node:url');
 
 const API = 'https://v1.sgmvv1.xyz/api/v1';
-const CDN_HOST = /^a\d+\.stmwv1\.xyz$/i;
+const CDN_HOST = /^a\d+\.stmvv1\.xyz$/i;
 const CHUNK = 2 * 1024 * 1024;
 const allowedOrigins = new Set((process.env.ALLOWED_ORIGINS || 'https://dark-shadowblade.github.io').split(',').map(x => x.trim()).filter(Boolean));
 
