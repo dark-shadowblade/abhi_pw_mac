@@ -35,6 +35,7 @@ const server = http.createServer(async (req, res) => {
   if (u.pathname === '/health' && req.method === 'GET') {
     res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ ok: true, service: 'mine-study-video-api' }));
   }
+  if (!req.headers.origin || !allowedOrigins.has(req.headers.origin)) { res.writeHead(403, { 'content-type': 'text/plain' }); return res.end('Origin not allowed'); }
   if (u.pathname.startsWith('/api/v1/')) {
     try {
       const upstreamUrl = new URL(API + u.pathname.slice('/api/v1'.length) + u.search);
